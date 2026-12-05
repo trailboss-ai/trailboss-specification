@@ -5,6 +5,27 @@
   "items": {
     "type": "object",
     "properties": {
+      "credits": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Credits the provider reports for the plan (\"unlimited\", \"250 credits\", \"available\", \"none\"); null when it reports none."
+      },
+      "limit_in": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "When the window is on pace to run out before it resets: how long until it does at the rate so far (\"40m\", \"2h 10m\", \"1d 3h\"). Null otherwise, including early in a window."
+      },
+      "limit_in_s": {
+        "type": [
+          "null",
+          "integer"
+        ],
+        "description": "limit_in in seconds."
+      },
       "note": {
         "type": "string"
       },

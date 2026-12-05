@@ -18,7 +18,8 @@
         "type": "integer"
       },
       "key": {
-        "type": "string"
+        "type": "string",
+        "description": "What the row adds up, by --by: day, the local date (YYYY-MM-DD); model, the model's name; project, the folder the sessions ran in (\"?\" when it isn't known); session, the agent's session id (without the AGENT: prefix); all, \"all\"."
       },
       "output": {
         "type": "integer"
