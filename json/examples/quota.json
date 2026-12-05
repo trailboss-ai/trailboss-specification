@@ -7,21 +7,27 @@
     "used_percent": 42.0,
     "resets_at": 1793770000,
     "resets_in": "2h 10m",
-    "pace": "78% at reset",
-    "pace_percent": 78.0,
-    "note": ""
+    "pace": "74%",
+    "pace_percent": 74.0,
+    "note": "",
+    "limit_in_s": null,
+    "limit_in": null,
+    "credits": null
   },
   {
     "provider": "claude",
     "plan": "max",
     "window": "7d",
-    "used": "31%",
-    "used_percent": 31.0,
+    "used": "90%",
+    "used_percent": 90.0,
     "resets_at": 1794200000,
-    "resets_in": "4d 3h",
-    "pace": "104% at reset \u26a0",
-    "pace_percent": 104.0,
-    "note": ""
+    "resets_in": "1d 3h",
+    "pace": "107% \u26a0",
+    "pace_percent": 107.0,
+    "note": "",
+    "limit_in_s": 56400,
+    "limit_in": "15h 40m",
+    "credits": null
   },
   {
     "provider": "codex",
