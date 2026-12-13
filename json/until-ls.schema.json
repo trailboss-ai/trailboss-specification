@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trailboss --json until ls (and until pause, resume, stop, and until --detach)",
   "type": "array",
-  "description": "The `until` loops running on this machine, one object each; `until pause`, `resume`, `stop` and `until --detach` print the loops they act on in the same shape.",
+  "description": "Paid tier (`until` refuses on free). The `until` loops running on this machine, one object each; `until pause`, `resume`, `stop` and `until --detach` print the loops they act on in the same shape.",
   "items": {
     "type": "object",
     "properties": {

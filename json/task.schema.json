@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trailboss --json task ls",
   "type": "array",
-  "description": "Every task, oldest first. Show a state you don't know as is.",
+  "description": "Paid tier (`task` refuses on free). Every task, oldest first. Show a state you don't know as is.",
   "items": {
     "type": "object",
     "properties": {

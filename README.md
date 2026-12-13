@@ -8,7 +8,7 @@ The formats a program can rely on when it works with [Trailboss](https://github.
 
 The schemas cover what a wrapper needs, not every field a command prints: a field or command that isn't here may change or go without notice. Need one that isn't here? Ask in [trailboss-ai/trailboss](https://github.com/trailboss-ai/trailboss/issues), saying what your wrapper would do with it.
 
-Some commands here are in Trailboss's paid tiers (`version`'s `tier` says which the installed CLI has); on the free tier they refuse with a message saying so. A wrapper that uses them should check `tier` first and leave their controls out on free.
+Some commands here are in Trailboss's paid tiers: `until` (its `ls`, `pause`, `resume` and `stop`), `queue` (and `queue rm`), `send --queue`, `task`, `branch`, `report` and `serve`. Each one's schema says so. On the free tier they refuse with a message saying so. `version`'s `tier` says which tier the installed CLI has: a wrapper checks it and leaves the paid commands' controls out on free (or says they come with a paid tier).
 
 The files here are published from the CLI's own repository, whose tests check its output against them; changes come from there, so pull requests here can't be merged. Report problems in [trailboss-ai/trailboss](https://github.com/trailboss-ai/trailboss/issues).
 

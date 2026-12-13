@@ -1,6 +1,6 @@
 # trailboss serve
 
-`trailboss serve` runs a local HTTP server for frontends. Each endpoint answers exactly what one command prints with `--json`, byte for byte (the trailing newline included), so the schemas in [../json/](../json/) describe the bodies, and a frontend can move between running the CLI and asking the server without changing how it reads the answers.
+`trailboss serve` runs a local HTTP server for frontends. It's in a paid tier: on free, `serve` refuses, so a frontend runs the CLI instead (the answers are the same). Each endpoint answers exactly what one command prints with `--json`, byte for byte (the trailing newline included), so the schemas in [../json/](../json/) describe the bodies, and a frontend can move between running the CLI and asking the server without changing how it reads the answers.
 
 Every endpoint is a `GET`, and no request types into an agent, starts one or changes your settings. One endpoint, [`/events`](#the-event-stream), streams what `trailboss watch` reports; while a client follows it, the server watches as `trailboss watch` does, with the same effects (see there).
 

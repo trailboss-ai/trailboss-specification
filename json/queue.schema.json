@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trailboss --json queue",
   "type": "array",
-  "description": "Messages queued with `send --queue --yes`: the ones still queued, then recently finished ones.",
+  "description": "Paid tier (`queue` refuses on free). Messages queued with `send --queue --yes`: the ones still queued, then recently finished ones.",
   "items": {
     "type": "object",
     "properties": {

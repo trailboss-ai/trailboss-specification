@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trailboss --json queue rm",
   "type": "array",
-  "description": "One row per id asked for (every queued one with --all): what `queue rm` did with it.",
+  "description": "Paid tier (`queue` refuses on free). One row per id asked for (every queued one with --all): what `queue rm` did with it.",
   "items": {
     "type": "object",
     "properties": {

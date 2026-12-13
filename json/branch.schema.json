@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trailboss --json branch",
   "type": "array",
-  "description": "One row: the side-question session `branch` would start (without --yes) or started (--yes), in a new terminal. Show an action you don't know as is.",
+  "description": "Paid tier (`branch` refuses on free). One row: the side-question session `branch` would start (without --yes) or started (--yes), in a new terminal. Show an action you don't know as is.",
   "items": {
     "type": "object",
     "properties": {

@@ -12,7 +12,7 @@ How the CLI's machine-readable output changes, so a frontend (the Herdr mod, a t
 
 - **`version`** is the CLI's release. A frontend that needs a field added in some release says so as a minimum version ("needs Trailboss ≥ 0.4.0") and checks it.
 - **`api`** is the version of the `--json` output as a whole. It goes up only for an incompatible change (below). A frontend states the `api` it was written for and treats a higher one as "this frontend needs updating".
-- **`tier`** is `free` or a paid tier's name. A command in a paid tier refuses on free; a wrapper leaves its controls out there. A CLI without `tier` is free.
+- **`tier`** is `free` or a paid tier's name. A command in a paid tier refuses on free (its schema says it's paid); a wrapper leaves its controls out there. Older CLIs print `tier` only on a paid tier: treat a missing one as free.
 - A CLI older than the `version` command has no `api`: treat it as too old.
 
 ## What can change without a new `api`

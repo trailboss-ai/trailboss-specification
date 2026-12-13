@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trailboss --json report, task report",
   "type": "array",
-  "description": "The one row `trailboss report` and `trailboss task report` print: the message queued (or, without --yes, that would be) for the target session.",
+  "description": "Paid tier (`report` refuses on free). The one row `trailboss report` and `trailboss task report` print: the message queued (or, without --yes, that would be) for the target session.",
   "items": {
     "type": "object",
     "properties": {

@@ -14,11 +14,12 @@
     },
     "tier": {
       "type": "string",
-      "description": "The CLI's tier: free, or a paid tier's name. A paid command refuses on free."
+      "description": "The CLI's tier: free, or a paid tier's name. A paid command refuses on free. Older CLIs print it only on a paid tier: treat a missing tier as free."
     }
   },
   "required": [
     "api",
-    "version"
+    "version",
+    "tier"
   ]
 }
