@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json events",
+  "type": "object",
+  "description": "What changed since the last look, plus the agents running now as `live` shows them.",
+  "properties": {
+    "events": {
+      "type": "array",
+      "description": "What changed since the last look, one entry per change.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent it's about; null when it's about no single agent."
+          },
+          "agents": {
+            "type": "array",
+            "description": "same_folder: the agents working in that folder.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alert": {
+            "type": "object",
+            "description": "spend_alert: the limit crossed. A session's or task's event names its agent when it runs, a folder's has the folder in cwd, a day's has no where.",
+            "properties": {
+              "limit": {
+                "type": "string",
+                "description": "session, folder, day or task; more may be added."
+              },
+              "amount_usd": {
+                "type": "number",
+                "description": "What was spent, in US dollars at API prices."
+              },
+              "limit_usd": {
+                "type": "number",
+                "description": "The limit crossed, in US dollars."
+              },
+              "task": {
+                "type": "integer",
+                "description": "For a task's budget: the task's number. Absent otherwise."
+              }
+            },
+            "required": [
+              "limit",
+              "amount_usd",
+              "limit_usd"
+            ]
+          },
+          "cwd": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent's working folder (a folder's spend_alert: that folder); null when none."
+          },
+          "hosts": {
+            "type": "array",
+            "description": "same_folder: their hosts, in the same order as agents.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "in_herdr": {
+            "type": "boolean",
+            "description": "Whether the agent runs in a Herdr terminal."
+          },
+          "kind": {
+            "type": "string",
+            "description": "What happened: needs_you, finished, turn_finished, ended, same_folder, stuck, spend_alert or clash; more may be added. Ignore a kind you don't know."
+          },
+          "needs": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "needs_you: why, as on the live row."
+          },
+          "needs_kind": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "needs_you: the kind of request, as on the live row."
+          },
+          "session": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent's session id; null when none."
+          },
+          "terminal": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent's terminal, as on the live row; null when none."
+          },
+          "terminals": {
+            "type": "array",
+            "description": "same_folder: their terminals, in the same order as agents.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The session's title (same_folder: the folder); null when none."
+          },
+          "turn": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "turn_finished: the turn that ended; null when unknown."
+          },
+          "turn_ended_ms": {
+            "type": "integer",
+            "description": "turn_finished: when it ended, in ms since the epoch."
+          },
+          "where": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Where the agent runs, as on the live row (same_folder: each of them); null when none."
+          },
+          "worked_ms": {
+            "type": "integer",
+            "description": "finished: how long the agent worked, in ms."
+          },
+          "with": {
+            "type": "string",
+            "description": "clash: the other side, `task N` or where its agent runs."
+          },
+          "task": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "clash: the other side's task number, when it's a task."
+          },
+          "files": {
+            "type": "array",
+            "description": "clash: the files where both change the same lines.",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "cwd",
+          "in_herdr",
+          "kind",
+          "title",
+          "where"
+        ]
+      }
+    },
+    "live": {
+      "type": "array",
+      "description": "The agents running now: `live`'s rows (see live).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent (claude, codex, …); null for a terminal whose agent is gone."
+          },
+          "alert": {
+            "type": "object",
+            "description": "The spending limit this agent is over, if any: its task's budget, its session's, or its folder's today. Absent when it's under them all or none is set.",
+            "properties": {
+              "limit": {
+                "type": "string",
+                "description": "session, folder, day or task; more may be added."
+              },
+              "amount_usd": {
+                "type": "number",
+                "description": "What was spent, in US dollars at API prices."
+              },
+              "limit_usd": {
+                "type": "number",
+                "description": "The limit crossed, in US dollars."
+              },
+              "task": {
+                "type": "integer",
+                "description": "For a task's budget: the task's number. Absent otherwise."
+              }
+            },
+            "required": [
+              "limit",
+              "amount_usd",
+              "limit_usd"
+            ]
+          },
+          "background": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Background jobs the agent left running, oldest first; null for agents where Trailboss can't tell.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "shell, monitor or process; more may be added."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "What it runs, on one line, at most 80 characters."
+                },
+                "since": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "When it started, in ms since the epoch; null when unknown."
+                }
+              },
+              "required": [
+                "kind",
+                "label",
+                "since"
+              ]
+            }
+          },
+          "context_pct": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "How full the context is, as a whole percentage of context_window; null when unknown."
+          },
+          "context_tokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Tokens the context held at the last response; null when unknown."
+          },
+          "context_window": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The context window the agent runs with, in tokens; null when unknown."
+          },
+          "cost_usd": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "What the session has cost so far, in US dollars at API prices; null when unknown."
+          },
+          "cpu_pct": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "CPU the agent's processes use, in percent of one core (over 100 on several cores); null when unknown."
+          },
+          "cwd": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent's working folder; null when unknown."
+          },
+          "effort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The reasoning effort the agent runs at (low, medium, high, …), where it records one; null otherwise."
+          },
+          "host": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The terminal app or multiplexer it runs in (herdr, tmux, …); null for an agent outside one."
+          },
+          "model": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The model of the session's last response, as the agent names it; null when unknown."
+          },
+          "needs": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Why the agent waits on you, in a few words (\"Plan to approve\", \"Run: npm test\", a question's first words); null when it doesn't. May quote the agent."
+          },
+          "needs_kind": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What kind of request `needs` is: plan, question, run, edit, read, fetch, search, tool, rate_limit, error, waiting or reply (a finished turn that asked something); or, when the agent seems to go in circles (shown even while it works): same_error, same_call, stopped_short, quiet_subagent or still_failing. Never quotes the agent. More may be added."
+          },
+          "parent": {
+            "type": "string",
+            "description": "The `where` of the row that started this one, when it was started from another agent."
+          },
+          "pinned": {
+            "type": "boolean",
+            "description": "Whether the user pinned it (`live --pin`)."
+          },
+          "quiet_busy": {
+            "type": "boolean",
+            "description": "Working with no visible progress for a while, but apparently busy (say, a long build). `stuck` is set instead when it doesn't seem busy."
+          },
+          "quiet_min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Minutes without progress, when `stuck` or `quiet_busy`; null otherwise."
+          },
+          "rss_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Memory the agent's processes use, in bytes; null when unknown."
+          },
+          "session": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The agent's session id; null when unknown."
+          },
+          "shares_with": {
+            "type": "array",
+            "description": "The other rows (their `where`) whose agents work in the same workspace.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "What the agent is doing: working, busy, idle, done, blocked, waiting, needs_input, permission, failed, error or unknown; for a terminal whose agent is gone, a note such as \"lost (trailboss resume)\". Show a status you don't know as is."
+          },
+          "status_since": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "When the agent entered its current status, in ms since the epoch; null when unknown."
+          },
+          "stuck": {
+            "type": "boolean",
+            "description": "Working with no visible progress for a while, and not busy: it may need a look."
+          },
+          "terminal": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The terminal's id in its host (t3, a tmux pane, …); null for an agent outside one."
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The session's title; null when it has none."
+          },
+          "tokens": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Tokens the session has used so far; null when unknown."
+          },
+          "turn": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The turn under way, or the last one finished; null without one."
+          },
+          "turn_ended_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "When that turn ended, in ms since the epoch; null while it's under way or unknown."
+          },
+          "where": {
+            "type": "string",
+            "description": "Where it runs, in a few words (\"t3 api\"), as other commands' `where` names it."
+          },
+          "workspace": {
+            "type": "string",
+            "description": "The top folder of the project the agent works in."
+          },
+          "clashes": {
+            "type": "array",
+            "description": "Other open tasks or running agents in the same repository that change a file this agent changes. Absent on rows without an agent, and in some commands' output.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "clash (the same lines) or same_file (the same file, other lines); more may be added."
+                },
+                "with": {
+                  "type": "string",
+                  "description": "The other side: `task N` for an open task, else where its agent runs."
+                },
+                "task": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The other side's task number, when it's a task; else null."
+                },
+                "where": {
+                  "type": "array",
+                  "description": "Where the other side's agents run; empty for a task with none running.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "files": {
+                  "type": "array",
+                  "description": "Files both sides change.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "lines": {
+                  "type": "array",
+                  "description": "Of those, the ones where their changed lines overlap; empty for same_file.",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "with",
+                "task",
+                "where",
+                "files",
+                "lines"
+              ]
+            }
+          },
+          "clash": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The clashes in one line, for display; null without any."
+          }
+        },
+        "required": [
+          "agent",
+          "cost_usd",
+          "cwd",
+          "host",
+          "quiet_min",
+          "session",
+          "status",
+          "stuck",
+          "terminal",
+          "title",
+          "tokens",
+          "where"
+        ]
+      }
+    }
+  },
+  "required": [
+    "events",
+    "live"
+  ]
+}

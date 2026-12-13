@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json thread --tree",
+  "type": "object",
+  "description": "The tree of work around one session: its turns, and the forks, sub-agents and started agents or tasks that came out of them.",
+  "properties": {
+    "root": {
+      "type": "string",
+      "description": "The topmost session of the tree, `AGENT:ID`."
+    },
+    "focus": {
+      "type": "string",
+      "description": "The session asked for, `AGENT:ID`."
+    },
+    "nodes": {
+      "type": "array",
+      "description": "One node per turn, in drawing order: depth first, each branch right after the turn it came out of.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The node's id, `<session>#<turn>`."
+          },
+          "session": {
+            "type": "string",
+            "description": "The session the turn is in, `AGENT:ID`."
+          },
+          "agent": {
+            "type": "string",
+            "description": "The session's agent (claude, codex, ...)."
+          },
+          "turn": {
+            "type": "integer",
+            "description": "The turn's number in its session, from 1, as `thread` numbers them. Turns copied into a fork are not repeated."
+          },
+          "parent": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The id of the node this one follows; null only for the root session's first turn."
+          },
+          "edge": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How it follows its parent: continues (the next turn), forked, subagent or started; null only for the root session's first turn."
+          },
+          "depth": {
+            "type": "integer",
+            "description": "0 for the root session's turns; a branch is one deeper than the turn it came out of."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "The first line of the turn's prompt, shortened."
+          },
+          "tag": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Your label for this turn (`thread tag`); null on other turns, absent from older versions."
+          },
+          "at_ms": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "When the prompt was sent, in milliseconds since the epoch; null when unknown."
+          },
+          "state": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "On a running session's last turn: working, blocked (waiting on you) or done (at rest after its turn); null otherwise."
+          },
+          "host": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The host whose terminal runs the session, on every turn of a running session; null otherwise."
+          },
+          "terminal": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "That terminal; null when the session isn't running."
+          }
+        },
+        "required": [
+          "id",
+          "session",
+          "agent",
+          "turn",
+          "parent",
+          "edge",
+          "depth",
+          "prompt",
+          "at_ms",
+          "state",
+          "host",
+          "terminal"
+        ]
+      }
+    }
+  },
+  "required": [
+    "root",
+    "focus",
+    "nodes"
+  ]
+}

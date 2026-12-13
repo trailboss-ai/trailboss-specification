@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json sweep",
+  "type": "object",
+  "description": "The agents and tasks started from a session, and their children, with what to do next: your decisions first, then what agents are doing on their own. Show a state or kind you don't know as is.",
+  "properties": {
+    "parent": {
+      "type": "string",
+      "description": "The session swept, `AGENT:ID`."
+    },
+    "rows": {
+      "type": "array",
+      "description": "One row per agent or task, parents before their children.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "agent or task; more may be added."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A name to show: a task's number and title, else the agent's label, session title or where it runs."
+          },
+          "n": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The task's number; null for an agent."
+          },
+          "agent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The agent (claude, codex, ...); null when unknown."
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its session, `AGENT:ID`; null while unknown."
+          },
+          "parent": {
+            "type": "string",
+            "description": "The session it was started from, `AGENT:ID`."
+          },
+          "depth": {
+            "type": "integer",
+            "description": "0 for one started from the swept session, 1 for its children, and so on."
+          },
+          "where": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where its agent runs, as `live` shows it; null when unknown."
+          },
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The host its terminal is in (herdr, tmux, ...); null when unknown or gone."
+          },
+          "terminal": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its terminal in that host; null when unknown or gone."
+          },
+          "state": {
+            "type": "string",
+            "description": "An agent's: working, needs you, done (at rest after its turn) or ended. A task's, as `task ls` shows it. More may be added."
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it's in that state, for people; null when there's nothing to say."
+          },
+          "needs": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it waits on you for; null when nothing."
+          },
+          "turn_ended_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "When its last turn ended, in milliseconds since the epoch; null when unknown or not running."
+          },
+          "said": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first non-empty line of its last message; null when none."
+          },
+          "said_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "When it said that (ISO 8601); null when none."
+          },
+          "branch": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its git branch; null without one or on the default branch."
+          },
+          "base": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The branch a task started from; null for an agent."
+          },
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The folder it works in; null when unknown."
+          },
+          "commits": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Commits on a task's branch that its base doesn't have; null for agents and done tasks."
+          },
+          "notes": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether a task has review notes; null for an agent."
+          },
+          "notes_current": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether those notes are for the branch's latest commit; false without notes, null for an agent."
+          },
+          "pr": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "The pull request for its branch; null when there's none or it's unknown (see gh_note).",
+            "properties": {
+              "number": {
+                "type": "integer",
+                "description": "The PR's number."
+              },
+              "url": {
+                "type": "string",
+                "description": "The PR's web address."
+              },
+              "state": {
+                "type": "string",
+                "description": "open, merged or closed."
+              },
+              "draft": {
+                "type": "boolean",
+                "description": "Whether it's a draft."
+              },
+              "ci": {
+                "type": "string",
+                "description": "passing, failing, pending or none (no checks); more may be added."
+              },
+              "mergeable": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether GitHub can merge it; null while unknown."
+              },
+              "conflicts": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether it conflicts with its base; null while unknown."
+              },
+              "unresolved_threads": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Unresolved review threads; null when unknown."
+              }
+            },
+            "required": [
+              "number",
+              "url",
+              "state",
+              "draft",
+              "ci",
+              "mergeable",
+              "conflicts",
+              "unresolved_threads"
+            ]
+          },
+          "gh_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the PR fields are unknown (for example, `gh` isn't signed in); null otherwise."
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "n",
+          "agent",
+          "session",
+          "parent",
+          "depth",
+          "where",
+          "host",
+          "terminal",
+          "state",
+          "detail",
+          "needs",
+          "turn_ended_ms",
+          "said",
+          "said_at",
+          "branch",
+          "base",
+          "folder",
+          "commits",
+          "pr",
+          "gh_note"
+        ]
+      }
+    },
+    "next": {
+      "type": "array",
+      "description": "What comes next, at most one step per row: decisions, then waits, then the rest.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "decision (yours to make), wait (an agent or CI is working) or info; more may be added."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The row's name."
+          },
+          "n": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The row's task number; null for an agent."
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The row's session; null when unknown."
+          },
+          "text": {
+            "type": "string",
+            "description": "What to do or what is happening, for people."
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "n",
+          "session",
+          "text"
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Notes to show under the list, such as why PR fields are unknown.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "parent",
+    "rows",
+    "next",
+    "notes"
+  ]
+}

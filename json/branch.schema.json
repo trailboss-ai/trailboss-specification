@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json branch",
+  "type": "array",
+  "description": "One row: the side-question session `branch` would start (without --yes) or started (--yes), in a new terminal. Show an action you don't know as is.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "would branch or branched; more may be added."
+      },
+      "parent": {
+        "type": "string",
+        "description": "The session branched from, `AGENT:ID`."
+      },
+      "kind": {
+        "type": "string",
+        "description": "The agent (claude, ...); more may be added."
+      },
+      "at": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "The turn it branches from (--at, as `thread` numbers them); null for the session's end."
+      },
+      "folder": {
+        "type": "string",
+        "description": "The folder it runs in."
+      },
+      "command": {
+        "type": "string",
+        "description": "What it runs, as one line to show."
+      },
+      "question": {
+        "type": "boolean",
+        "description": "Whether it was given a question; the question itself isn't printed."
+      },
+      "label": {
+        "type": "string",
+        "description": "Its name (--name, else a default), as its terminal and `live` show it."
+      },
+      "host": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The host it runs in (herdr, tmux, ...); null when none is running."
+      },
+      "terminal": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The new terminal, once started; else null."
+      },
+      "detail": {
+        "type": "string",
+        "description": "What it does or did, for people."
+      },
+      "task": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "With --worktree, the task number it's kept as; else null."
+      }
+    },
+    "required": [
+      "action",
+      "parent",
+      "kind",
+      "at",
+      "folder",
+      "command",
+      "question",
+      "label",
+      "host",
+      "terminal",
+      "detail",
+      "task"
+    ]
+  }
+}

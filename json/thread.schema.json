@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json thread",
+  "type": "array",
+  "description": "One session as a conversation, oldest turn first: each turn is a prompt and the replies to it. Thinking and tool output are not included.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "cost_usd": {
+        "type": [
+          "null",
+          "number"
+        ],
+        "description": "The turn's cost in dollars; null when unknown."
+      },
+      "ended": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "When the turn's last activity was (ISO 8601); null when there's none yet."
+      },
+      "from": {
+        "type": "string",
+        "description": "you for a prompt you sent; agent for a message the agent sent into the session itself."
+      },
+      "model": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The model of the turn's last response; null when unknown."
+      },
+      "n": {
+        "type": "integer",
+        "description": "The turn's number in the session, from 1; stable as the session grows."
+      },
+      "prompt": {
+        "type": "string",
+        "description": "The prompt's text."
+      },
+      "reply": {
+        "type": "string",
+        "description": "The agent's replies in the turn, as Markdown; empty until it replies."
+      },
+      "responses": {
+        "type": "integer",
+        "description": "How many model responses the turn took."
+      },
+      "tokens": {
+        "type": "integer",
+        "description": "Tokens the turn used."
+      },
+      "tools": {
+        "type": "integer",
+        "description": "Tool calls in the turn that returned output."
+      },
+      "ts": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "When the prompt was sent (ISO 8601); null when unknown."
+      }
+    },
+    "required": [
+      "cost_usd",
+      "ended",
+      "from",
+      "model",
+      "n",
+      "prompt",
+      "reply",
+      "responses",
+      "tokens",
+      "tools",
+      "ts"
+    ]
+  }
+}

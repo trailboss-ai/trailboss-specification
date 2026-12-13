@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json plans",
+  "type": "array",
+  "description": "Your subscription plans against the API-equivalent cost of their usage this billing cycle, projected to its end, and last cycle.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "agents": {
+        "type": "string",
+        "description": "The agents it covers, comma-separated."
+      },
+      "cost_usd": {
+        "type": "number",
+        "description": "API-equivalent cost of its agents' usage this cycle so far, in dollars."
+      },
+      "cycle": {
+        "type": "string",
+        "description": "This billing cycle (YYYY-MM-DD..YYYY-MM-DD)."
+      },
+      "last_cycle_usd": {
+        "type": "number",
+        "description": "API-equivalent cost of last cycle, in dollars."
+      },
+      "last_multiple": {
+        "type": "number",
+        "description": "last_cycle_usd as a multiple of the price."
+      },
+      "multiple": {
+        "type": "number",
+        "description": "cost_usd as a multiple of the price."
+      },
+      "plan": {
+        "type": "string",
+        "description": "The plan's name."
+      },
+      "price_usd": {
+        "type": "number",
+        "description": "Its monthly price, in dollars."
+      },
+      "projected_multiple": {
+        "type": "number",
+        "description": "projected_usd as a multiple of the price."
+      },
+      "projected_usd": {
+        "type": "number",
+        "description": "cost_usd projected to the end of the cycle, in dollars."
+      }
+    },
+    "required": [
+      "agents",
+      "cost_usd",
+      "cycle",
+      "last_cycle_usd",
+      "last_multiple",
+      "multiple",
+      "plan",
+      "price_usd",
+      "projected_multiple",
+      "projected_usd"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json quota",
+  "type": "array",
+  "description": "Each provider's plan limits: one row per limit window, or one row with a note when there are none to show.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "credits": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Credits the provider reports for the plan (\"unlimited\", \"250 credits\", \"available\", \"none\"); null when it reports none."
+      },
+      "limit_in": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "When the window is on pace to run out before it resets: how long until it does (\"40m\", \"2h 10m\"); null otherwise."
+      },
+      "limit_in_s": {
+        "type": [
+          "null",
+          "integer"
+        ],
+        "description": "limit_in in seconds."
+      },
+      "note": {
+        "type": "string",
+        "description": "A short note to show with the row, such as an error; empty when there's nothing to say."
+      },
+      "pace": {
+        "type": "string",
+        "description": "Where use is headed by the reset at the rate so far, as text; a warning sign when over 100%."
+      },
+      "pace_percent": {
+        "type": "number",
+        "description": "pace as a number; over 100 means the window runs out before it resets."
+      },
+      "plan": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The plan's name; null when unknown."
+      },
+      "provider": {
+        "type": "string",
+        "description": "The provider (`claude`, `codex`, `cursor`, ...)."
+      },
+      "resets_at": {
+        "type": "integer",
+        "description": "When the window resets, in seconds since the epoch."
+      },
+      "resets_in": {
+        "type": "string",
+        "description": "How long until it resets (\"2h 10m\")."
+      },
+      "used": {
+        "type": "string",
+        "description": "How much of the window is used, as text (\"42%\")."
+      },
+      "used_percent": {
+        "type": "number",
+        "description": "How much of the window is used, 0 to 100."
+      },
+      "window": {
+        "type": "string",
+        "description": "The limit window (\"5h\", \"7d\", ...)."
+      }
+    },
+    "required": [
+      "note",
+      "plan",
+      "provider"
+    ]
+  }
+}

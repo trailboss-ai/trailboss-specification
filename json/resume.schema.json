@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json resume",
+  "type": "array",
+  "description": "Agent sessions a reboot or a Herdr restart lost, and what was done to bring each back.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "What happened: `resumed`, `told parent`, `skipped` (detail says why) or `run it yourself` (detail is the command); with --dry-run, `would type` or `would tell parent`."
+      },
+      "agent": {
+        "type": "string",
+        "description": "The agent."
+      },
+      "detail": {
+        "type": "string",
+        "description": "The command typed or to run, or why it was skipped."
+      },
+      "where": {
+        "type": "string",
+        "description": "Where the agent ran: its terminal, or a description of it."
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The label `trailboss start` gave the agent in that terminal; null otherwise."
+      }
+    },
+    "required": [
+      "action",
+      "agent",
+      "detail",
+      "where"
+    ]
+  }
+}

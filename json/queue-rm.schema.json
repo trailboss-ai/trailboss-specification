@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json queue rm",
+  "type": "array",
+  "description": "One row per id asked for (every queued one with --all): what `queue rm` did with it.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "The id asked for."
+      },
+      "where": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The agent's terminal, as `live` shows it; null when not found."
+      },
+      "action": {
+        "type": "string",
+        "description": "removed, not found, or typing (being typed now, too late to take back); more may be added."
+      }
+    },
+    "required": [
+      "id",
+      "where",
+      "action"
+    ]
+  }
+}

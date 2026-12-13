@@ -1,0 +1,276 @@
+{
+  "events": [
+    {
+      "kind": "finished",
+      "where": "t3 api",
+      "terminal": "t3",
+      "agent": "claude",
+      "session": "7f9c2d1e-0a4b-4c55-9e1f-2b3c4d5e6f70",
+      "title": "Add retry to the billing client",
+      "cwd": "/home/user/code/api",
+      "in_herdr": true,
+      "worked_ms": 412000
+    },
+    {
+      "kind": "needs_you",
+      "where": "t5 api",
+      "terminal": "t5",
+      "agent": "codex",
+      "session": "0199bbbb-cccc-7ddd-8eee-ffff00001111",
+      "title": "Write tests for the retry policy",
+      "cwd": "/home/user/code/api/client",
+      "in_herdr": true,
+      "needs": "Run: cargo test -p client",
+      "needs_kind": "run"
+    },
+    {
+      "kind": "needs_you",
+      "where": "t3 api",
+      "terminal": "t3",
+      "agent": "claude",
+      "session": "7f9c2d1e-0a4b-4c55-9e1f-2b3c4d5e6f70",
+      "title": "Add retry to the billing client",
+      "cwd": "/home/user/code/api",
+      "in_herdr": true,
+      "needs": "Same error repeatedly: Bash",
+      "needs_kind": "same_error"
+    },
+    {
+      "kind": "turn_finished",
+      "where": "pid 52007",
+      "terminal": null,
+      "agent": "pi",
+      "session": "pi-9",
+      "title": "Summarise the meeting",
+      "cwd": "/home/user/notes",
+      "in_herdr": false,
+      "turn": 4,
+      "turn_ended_ms": 1790848809500
+    },
+    {
+      "kind": "same_folder",
+      "where": "t3 api, t5 api",
+      "agents": [
+        "claude",
+        "codex"
+      ],
+      "terminals": [
+        "t3",
+        "t5"
+      ],
+      "hosts": [
+        "herdr",
+        "herdr"
+      ],
+      "title": "/home/user/code/api",
+      "cwd": "/home/user/code/api",
+      "in_herdr": true
+    },
+    {
+      "kind": "clash",
+      "where": "t3 api",
+      "terminal": "t3",
+      "agent": "claude",
+      "session": "7f9c2d1e-0a4b-4c55-9e1f-2b3c4d5e6f70",
+      "title": "Add retry to the billing client",
+      "cwd": "/home/user/code/api",
+      "with": "task 7",
+      "task": 7,
+      "files": [
+        "src/billing/client.ts"
+      ],
+      "in_herdr": true
+    },
+    {
+      "kind": "spend_alert",
+      "where": "t3 api",
+      "terminal": "t3",
+      "agent": "claude",
+      "session": "7f9c2d1e-0a4b-4c55-9e1f-2b3c4d5e6f70",
+      "title": "Add retry to the billing client",
+      "cwd": "/home/user/code/api",
+      "in_herdr": false,
+      "alert": {
+        "limit": "session",
+        "amount_usd": 4.12,
+        "limit_usd": 4.0
+      }
+    },
+    {
+      "kind": "spend_alert",
+      "where": null,
+      "terminal": null,
+      "agent": null,
+      "session": null,
+      "title": null,
+      "cwd": null,
+      "in_herdr": false,
+      "alert": {
+        "limit": "day",
+        "amount_usd": 51.37,
+        "limit_usd": 50.0
+      }
+    },
+    {
+      "kind": "spend_alert",
+      "where": "t5 shop",
+      "terminal": "t5",
+      "agent": "claude",
+      "session": "3c1d9e2a-7b44-4f0e-8a61-5d2e9f0b1c33",
+      "title": "Try a new cache",
+      "cwd": "/home/user/worktrees/shop-task-4",
+      "in_herdr": false,
+      "alert": {
+        "limit": "task",
+        "amount_usd": 8.21,
+        "limit_usd": 8.0,
+        "task": 4
+      }
+    }
+  ],
+  "live": [
+    {
+      "where": "t3 api",
+      "host": "herdr",
+      "terminal": "t3",
+      "agent": "claude",
+      "status": "working",
+      "stuck": false,
+      "quiet_busy": false,
+      "quiet_min": null,
+      "session": "7f9c2d1e-0a4b-4c55-9e1f-2b3c4d5e6f70",
+      "cwd": "/home/user/code/api",
+      "title": "Add retry to the billing client",
+      "cost_usd": 4.12,
+      "alert": {
+        "limit": "session",
+        "amount_usd": 4.12,
+        "limit_usd": 4.0
+      },
+      "tokens": 1830442,
+      "turn": 7,
+      "turn_ended_ms": null,
+      "needs": "Same error repeatedly: Bash",
+      "needs_kind": "same_error",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "context_tokens": 380112,
+      "context_window": 1000000,
+      "context_pct": 38,
+      "cpu_pct": 38.2,
+      "rss_bytes": 612368384,
+      "background": [
+        {
+          "kind": "shell",
+          "label": "Start the dev server",
+          "since": 1790848500000
+        }
+      ],
+      "status_since": 1790848650000,
+      "pinned": true,
+      "workspace": "/home/user/code/api",
+      "shares_with": [
+        "t5 api"
+      ],
+      "clashes": [
+        {
+          "kind": "clash",
+          "with": "task 7",
+          "task": 7,
+          "where": [
+            "t8 api / task-7"
+          ],
+          "files": [
+            "src/billing/client.ts"
+          ],
+          "lines": [
+            "src/billing/client.ts"
+          ]
+        }
+      ],
+      "clash": "same lines as task 7: src/billing/client.ts"
+    },
+    {
+      "where": "t5 api",
+      "host": "herdr",
+      "terminal": "t5",
+      "agent": "codex",
+      "status": "blocked",
+      "stuck": false,
+      "quiet_busy": false,
+      "quiet_min": null,
+      "session": "0199bbbb-cccc-7ddd-8eee-ffff00001111",
+      "cwd": "/home/user/code/api/client",
+      "title": "Write tests for the retry policy",
+      "cost_usd": 0.86,
+      "tokens": 402118,
+      "turn": 3,
+      "turn_ended_ms": null,
+      "needs": "Run: cargo test -p client",
+      "needs_kind": "run",
+      "model": "gpt-5-codex",
+      "effort": "medium",
+      "context_tokens": 96004,
+      "context_window": 258400,
+      "context_pct": 37,
+      "cpu_pct": 0.4,
+      "rss_bytes": 96468992,
+      "background": [],
+      "status_since": 1790848790000,
+      "pinned": false,
+      "workspace": "/home/user/code/api",
+      "shares_with": [
+        "t3 api"
+      ],
+      "parent": "t3 api",
+      "clashes": [
+        {
+          "kind": "clash",
+          "with": "task 7",
+          "task": 7,
+          "where": [
+            "t8 api / task-7"
+          ],
+          "files": [
+            "src/billing/client.ts"
+          ],
+          "lines": [
+            "src/billing/client.ts"
+          ]
+        }
+      ],
+      "clash": "same lines as task 7: src/billing/client.ts"
+    },
+    {
+      "where": "pid 52007",
+      "host": null,
+      "terminal": null,
+      "agent": "pi",
+      "status": "idle",
+      "stuck": false,
+      "quiet_busy": false,
+      "quiet_min": null,
+      "session": "pi-9",
+      "cwd": "/home/user/notes",
+      "title": "Summarise the meeting",
+      "cost_usd": 0.04,
+      "tokens": 20311,
+      "turn": 4,
+      "turn_ended_ms": 1790848809500,
+      "needs": null,
+      "needs_kind": null,
+      "model": "claude-sonnet-4-6",
+      "effort": "low",
+      "context_tokens": 20311,
+      "context_window": 1000000,
+      "context_pct": 2,
+      "cpu_pct": 0.0,
+      "rss_bytes": 142606336,
+      "background": null,
+      "status_since": 1790848809500,
+      "pinned": false,
+      "clashes": [],
+      "clash": null
+    }
+  ]
+}

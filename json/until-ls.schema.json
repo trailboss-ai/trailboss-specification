@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json until ls (and until pause, resume, stop, and until --detach)",
+  "type": "array",
+  "description": "The `until` loops running on this machine, one object each; `until pause`, `resume`, `stop` and `until --detach` print the loops they act on in the same shape.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer",
+        "description": "The loop's id: what `until pause|resume|stop` take."
+      },
+      "agent": {
+        "type": "string",
+        "description": "The agent the loop drives (claude, codex, ...)."
+      },
+      "session": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Its session id; null when unknown."
+      },
+      "terminal": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Where it runs, as `host:terminal`; null when not in a terminal."
+      },
+      "cwd": {
+        "type": "string",
+        "description": "The folder the check runs in."
+      },
+      "check": {
+        "type": "string",
+        "description": "The check command, as given."
+      },
+      "state": {
+        "type": "string",
+        "description": "running, checking (the check is running now), paused, waiting (for a quota or rate-limit reset) or stopped; more may be added."
+      },
+      "requested": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "pause or stop when asked and not yet in effect; null otherwise."
+      },
+      "round": {
+        "type": "integer",
+        "description": "Rounds so far."
+      },
+      "last_passed": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Whether the last check passed; null before the first."
+      },
+      "cost_usd": {
+        "type": "number",
+        "description": "Dollars the session has spent since the loop started."
+      },
+      "minutes": {
+        "type": "integer",
+        "description": "Minutes the loop has run, not counting pauses and waits."
+      },
+      "paused_until": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "While waiting: when it goes on, in seconds since the epoch; null otherwise."
+      }
+    },
+    "required": [
+      "agent",
+      "check",
+      "cost_usd",
+      "cwd",
+      "id",
+      "last_passed",
+      "minutes",
+      "paused_until",
+      "requested",
+      "round",
+      "session",
+      "state",
+      "terminal"
+    ]
+  }
+}

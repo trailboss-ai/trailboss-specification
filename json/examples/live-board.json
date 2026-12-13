@@ -1,0 +1,113 @@
+{
+  "groups": [
+    {
+      "state": "needs_you",
+      "rows": [
+        {
+          "where": "t5 api",
+          "agent": "codex",
+          "status": "blocked",
+          "needs": "Run: cargo test -p client",
+          "needs_kind": "run",
+          "subagents": []
+        },
+        {
+          "where": "pid 52007",
+          "agent": "pi",
+          "status": "idle",
+          "needs": "Should I send it to the team?",
+          "needs_kind": "reply",
+          "subagents": []
+        }
+      ]
+    },
+    {
+      "state": "working",
+      "rows": [
+        {
+          "where": "t3 api",
+          "agent": "claude",
+          "status": "working",
+          "needs": null,
+          "needs_kind": null,
+          "subagents": [
+            {
+              "where": "t6 api",
+              "agent": "copilot",
+              "status": "working",
+              "needs": null,
+              "needs_kind": null,
+              "subagents": []
+            }
+          ]
+        },
+        {
+          "where": "pid 52311",
+          "agent": "copilot",
+          "status": "working",
+          "needs": null,
+          "needs_kind": null,
+          "subagents": []
+        }
+      ]
+    },
+    {
+      "state": "done",
+      "rows": [
+        {
+          "where": "t2 docs",
+          "agent": "pi",
+          "status": "done",
+          "needs": null,
+          "needs_kind": null,
+          "subagents": []
+        }
+      ]
+    },
+    {
+      "state": "idle",
+      "rows": []
+    },
+    {
+      "state": "failed",
+      "rows": [
+        {
+          "where": "pid 52140",
+          "agent": "codex",
+          "status": "idle",
+          "needs": "Rate limited",
+          "needs_kind": "rate_limit",
+          "subagents": []
+        }
+      ]
+    },
+    {
+      "state": "stopped",
+      "rows": [
+        {
+          "where": "t8 web",
+          "status": "lost (trailboss resume)",
+          "subagents": []
+        }
+      ]
+    }
+  ],
+  "folded": {
+    "count": 1,
+    "rows": [
+      {
+        "where": "t4 notes",
+        "status": "idle"
+      }
+    ]
+  },
+  "settled": {
+    "count": 1,
+    "rows": [
+      {
+        "where": "t7 web",
+        "status": "idle"
+      }
+    ]
+  }
+}

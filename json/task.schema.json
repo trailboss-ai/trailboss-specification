@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json task ls",
+  "type": "array",
+  "description": "Every task, oldest first. Show a state you don't know as is.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "n": {
+        "type": "integer",
+        "description": "The task's number."
+      },
+      "state": {
+        "type": "string",
+        "description": "queued, to do, working, needs you, reviewing (waiting on its review), ready (ready to accept), done or missing (its worktree is gone); more may be added."
+      },
+      "detail": {
+        "type": "string",
+        "description": "Why it's in that state, for people."
+      },
+      "title": {
+        "type": "string",
+        "description": "The task's title: its brief's first line."
+      },
+      "agent": {
+        "type": "string",
+        "description": "The agent working on it (claude, codex, ...)."
+      },
+      "branch": {
+        "type": "string",
+        "description": "Its git branch."
+      },
+      "base": {
+        "type": "string",
+        "description": "The branch it started from."
+      },
+      "folder": {
+        "type": "string",
+        "description": "The folder it was added in."
+      },
+      "commits": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Commits on its branch that its base doesn't have; null once done."
+      },
+      "files": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Files its branch changed; null once done."
+      },
+      "uncommitted": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Changed paths not yet committed; null once done or gone."
+      },
+      "host": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The host its agent's terminal is in; null when none."
+      },
+      "terminal": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Its agent's terminal; null when none."
+      },
+      "where": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Where its agent runs now, as `live` shows it; null when none is."
+      },
+      "session": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Its agent's session, `AGENT:ID`, while running; else null."
+      },
+      "parent": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The session it was started from, `AGENT:ID`; null when none."
+      },
+      "created_ms": {
+        "type": "integer",
+        "description": "When it was added, in milliseconds since the epoch."
+      },
+      "done_ms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "When it was done, in milliseconds since the epoch; null before."
+      },
+      "outcome": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "merged, removed or failed, once done; else null."
+      },
+      "notes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The file holding its latest review notes; null until written."
+      }
+    },
+    "required": [
+      "n",
+      "state",
+      "detail",
+      "title",
+      "agent",
+      "branch",
+      "base",
+      "folder",
+      "commits",
+      "files",
+      "host",
+      "terminal",
+      "where",
+      "parent",
+      "created_ms",
+      "done_ms",
+      "outcome",
+      "notes"
+    ]
+  }
+}

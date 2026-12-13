@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json queue",
+  "type": "array",
+  "description": "Messages queued with `send --queue --yes`: the ones still queued, then recently finished ones.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "q1, q2, …: what `trailboss queue rm` takes."
+      },
+      "where": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The agent's terminal, as `live` shows it; null when unknown."
+      },
+      "agent": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The agent; null when unknown."
+      },
+      "session": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The session it's for; null when unknown."
+      },
+      "state": {
+        "type": "string",
+        "description": "waiting, due or typing while queued; once finished, what came of it: sent, held, no reaction or unknown. More may be added; show a state you don't know as is."
+      },
+      "detail": {
+        "type": "string",
+        "description": "What's happening to it, in words, for display."
+      },
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "What you typed, while it's queued; null once finished."
+      },
+      "queued_ms": {
+        "type": "integer",
+        "description": "When it was queued, in ms since the epoch."
+      },
+      "at_ms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "When it finished, in ms since the epoch; null while queued."
+      },
+      "nothing_looking": {
+        "type": "boolean",
+        "description": "On a queued message: true while nothing is delivering the queue (no `trailboss watch`, `trailboss events` or Herdr block running). False once finished."
+      }
+    },
+    "required": [
+      "id",
+      "where",
+      "agent",
+      "session",
+      "state",
+      "detail",
+      "message",
+      "queued_ms",
+      "at_ms"
+    ]
+  }
+}

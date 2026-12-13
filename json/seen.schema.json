@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json seen",
+  "type": "array",
+  "description": "Marks a session's finished turns as seen (with --unread, its latest one as unread again); one row.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "session": {
+        "type": "string",
+        "description": "AGENT:ID of the session marked."
+      },
+      "seen_ms": {
+        "type": "integer",
+        "description": "When it was marked, in ms since the epoch."
+      },
+      "unread": {
+        "type": "boolean",
+        "description": "Whether it has an unread turn now: false after `seen`, true after `seen --unread`."
+      }
+    },
+    "required": [
+      "session",
+      "seen_ms",
+      "unread"
+    ]
+  }
+}

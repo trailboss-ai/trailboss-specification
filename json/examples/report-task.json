@@ -1,0 +1,13 @@
+[
+  {
+    "action": "would queue",
+    "kind": "task",
+    "from": "task 3's review (/home/user/notes/task-3-review.md)",
+    "to": "claude:1c7d3e52-8a09-4f6b-b2e4-6d0a9c3f5e17",
+    "where": "t6 task-3",
+    "agent": "claude",
+    "id": null,
+    "message": "Review notes for task 3:\n\n- The empty-cart case has no test.\n- `total()` rounds before summing.",
+    "detail": "nothing is queued without --yes"
+  }
+]

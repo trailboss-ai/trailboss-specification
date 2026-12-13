@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json send",
+  "type": "array",
+  "description": "One row per chosen agent: what became of the message for it. The message itself is never in the output.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "would send (without --yes), sent, held (the agent holds it until its turn ends), no reaction, skipped (detail says why), would queue or queued (with --queue, for a busy agent: see `trailboss queue`); more may be added. Show an action you don't know as is."
+      },
+      "agent": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The agent; null for a selector that found no agent."
+      },
+      "detail": {
+        "type": "string",
+        "description": "What it found, in words, for display."
+      },
+      "where": {
+        "type": "string",
+        "description": "The agent's terminal, as `live` shows it."
+      },
+      "id": {
+        "type": "string",
+        "description": "Only on a queued row: the queued message's id, for `trailboss queue rm`."
+      },
+      "nothing_looking": {
+        "type": "boolean",
+        "description": "Only on a queued row: true while nothing is delivering the queue (no `trailboss watch`, `trailboss events` or Herdr block running)."
+      },
+      "outcome": {
+        "type": "string",
+        "description": "Only on a queued row, with --wait: what became of the message: sent, held, no reaction, unknown, removed or still queued; more may be added. The command exits 1 unless every one was typed."
+      },
+      "outcome_detail": {
+        "type": "string",
+        "description": "Only with outcome: what was found, in words."
+      }
+    },
+    "required": [
+      "action",
+      "agent",
+      "detail",
+      "where"
+    ]
+  }
+}

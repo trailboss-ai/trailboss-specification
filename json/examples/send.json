@@ -1,0 +1,64 @@
+[
+  {
+    "where": "t3 api",
+    "agent": "claude",
+    "action": "sent",
+    "detail": "was idle; started a turn"
+  },
+  {
+    "where": "t5 docs",
+    "agent": "claude",
+    "action": "held",
+    "detail": "was idle; held until its turn ends"
+  },
+  {
+    "where": "t6 web",
+    "agent": "claude",
+    "action": "no reaction",
+    "detail": "was done; sent, no reaction yet"
+  },
+  {
+    "where": "t7 app",
+    "agent": "claude",
+    "action": "sent",
+    "detail": "was idle; started a turn"
+  },
+  {
+    "where": "t4 ops",
+    "agent": "claude",
+    "action": "skipped",
+    "detail": "waiting on its own dialog (permission)"
+  },
+  {
+    "where": "t1 notes",
+    "agent": "claude",
+    "action": "skipped",
+    "detail": "your draft is in the input"
+  },
+  {
+    "where": "t8 web",
+    "agent": "codex",
+    "action": "skipped",
+    "detail": "it's working"
+  },
+  {
+    "where": "t2 shop",
+    "agent": "claude",
+    "action": "queued",
+    "detail": "it's working; typed after its turn ends (q4)",
+    "id": "q4",
+    "nothing_looking": false
+  },
+  {
+    "where": "pid 52007",
+    "agent": "pi",
+    "action": "skipped",
+    "detail": "no terminal to type into"
+  },
+  {
+    "where": "t9",
+    "agent": null,
+    "action": "skipped",
+    "detail": "no agent there"
+  }
+]

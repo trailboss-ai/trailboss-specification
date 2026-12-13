@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json version",
+  "type": "object",
+  "description": "The CLI's version, and the version of its --json output.",
+  "properties": {
+    "api": {
+      "type": "integer",
+      "description": "The --json output's version: it goes up only when a field is renamed or removed."
+    },
+    "version": {
+      "type": "string",
+      "description": "The CLI's version."
+    },
+    "tier": {
+      "type": "string",
+      "description": "The CLI's tier: free, or a paid tier's name. A paid command refuses on free."
+    }
+  },
+  "required": [
+    "api",
+    "version"
+  ]
+}

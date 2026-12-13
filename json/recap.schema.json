@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json recap",
+  "type": "array",
+  "description": "What sessions did while you were away: the session named, else every session with unread turns; an empty array when there's none.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "session": {
+        "type": "string",
+        "description": "The session, `AGENT:ID`."
+      },
+      "agent": {
+        "type": "string",
+        "description": "The agent (claude, codex, ...)."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The session's title; null without one."
+      },
+      "host": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The host its terminal is in (herdr, tmux, ...); null when it isn't running in one."
+      },
+      "terminal": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Its terminal; null when it isn't running in one."
+      },
+      "since_ms": {
+        "type": "integer",
+        "description": "Start of the window, in milliseconds since the epoch."
+      },
+      "until_ms": {
+        "type": "integer",
+        "description": "End of the window (now), in milliseconds since the epoch."
+      },
+      "away_ms": {
+        "type": "integer",
+        "description": "How long the window is, in milliseconds."
+      },
+      "turns": {
+        "type": "integer",
+        "description": "Turns it finished in the window."
+      },
+      "files": {
+        "type": "integer",
+        "description": "Files it changed in the window."
+      },
+      "commands": {
+        "type": "integer",
+        "description": "Shell commands it ran in the window."
+      },
+      "checks": {
+        "type": "array",
+        "description": "Test and build commands it ran in the window, by short name, each once.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string",
+              "description": "The command's short name, e.g. `cargo test`."
+            },
+            "passed": {
+              "type": "boolean",
+              "description": "Whether its last run passed; absent when unknown."
+            }
+          },
+          "required": [
+            "command"
+          ]
+        }
+      },
+      "state": {
+        "type": "string",
+        "description": "working, needs you, done (at rest after its turn) or ended (not running); show others as is."
+      },
+      "said": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The first line of its last reply; null when none."
+      },
+      "model": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The model it last used; null when unknown."
+      },
+      "context_pct": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "How full its context window is, in percent, while it runs; else null."
+      },
+      "cost_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The session's cost so far, in dollars; null when unknown."
+      },
+      "line": {
+        "type": "string",
+        "description": "A one-line summary, to show as is."
+      }
+    },
+    "required": [
+      "session",
+      "agent",
+      "since_ms",
+      "until_ms",
+      "away_ms",
+      "turns",
+      "files",
+      "commands",
+      "checks",
+      "state",
+      "line"
+    ]
+  }
+}

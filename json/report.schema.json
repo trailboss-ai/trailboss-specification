@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json report, task report",
+  "type": "array",
+  "description": "The one row `trailboss report` and `trailboss task report` print: the message queued (or, without --yes, that would be) for the target session.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "would queue (without --yes) or queued; more may be added."
+      },
+      "kind": {
+        "type": "string",
+        "description": "branch (from `report`) or task (from `task report`)."
+      },
+      "from": {
+        "type": "string",
+        "description": "Where it came from: the reporting session (AGENT:ID), or the task's review."
+      },
+      "to": {
+        "type": "string",
+        "description": "The session it's for, AGENT:ID."
+      },
+      "where": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The target's terminal, as `live` shows it; null when unknown."
+      },
+      "agent": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The target's agent; null when unknown."
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The queued message's id, for `trailboss queue rm`; null without --yes."
+      },
+      "message": {
+        "type": "string",
+        "description": "The full text that is (or would be) queued."
+      },
+      "detail": {
+        "type": "string",
+        "description": "What happens next, in words, for display."
+      }
+    },
+    "required": [
+      "action",
+      "kind",
+      "from",
+      "to",
+      "where",
+      "agent",
+      "id",
+      "message",
+      "detail"
+    ]
+  }
+}

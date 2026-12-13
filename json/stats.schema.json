@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json stats",
+  "type": "array",
+  "description": "Your merged pull requests over the last `days`: time to merge, AI share, and their cost in agent usage (one summary row).",
+  "items": {
+    "type": "object",
+    "properties": {
+      "ai_marked": {
+        "type": "object",
+        "description": "Merged pull requests by the AI tool they're marked as made with, or `none`.",
+        "properties": {
+          "claude": {
+            "type": "integer",
+            "description": "Marked as made with Claude."
+          },
+          "none": {
+            "type": "integer",
+            "description": "Not marked as AI-made."
+          }
+        },
+        "required": [
+          "claude",
+          "none"
+        ]
+      },
+      "ai_share_percent": {
+        "type": "integer",
+        "description": "Share of merged pull requests marked as AI-made, 0 to 100."
+      },
+      "by_repo": {
+        "type": "array",
+        "description": "Merged pull requests per repository, most first.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "commits": {
+              "type": "integer",
+              "description": "Your commits there in the last 30 days."
+            },
+            "merged": {
+              "type": "integer",
+              "description": "Pull requests merged there."
+            },
+            "repo": {
+              "type": "string",
+              "description": "The repository (OWNER/NAME)."
+            }
+          },
+          "required": [
+            "commits",
+            "merged",
+            "repo"
+          ]
+        }
+      },
+      "commits_30d": {
+        "type": "integer",
+        "description": "Your commits in the last 30 days."
+      },
+      "cost_per_pr_usd": {
+        "type": "number",
+        "description": "cost_usd per pull request with agent sessions, in dollars."
+      },
+      "cost_usd": {
+        "type": "number",
+        "description": "API-equivalent cost of those sessions, in dollars."
+      },
+      "days": {
+        "type": "integer",
+        "description": "How many days back the summary covers (`--days`)."
+      },
+      "decided_90d": {
+        "type": "integer",
+        "description": "Pull requests merged or closed in the last 90 days."
+      },
+      "estimated_cost_per_pr_usd": {
+        "type": "number",
+        "description": "estimated_cost_usd per pull request, in dollars."
+      },
+      "estimated_cost_usd": {
+        "type": "number",
+        "description": "Estimated cost including related agent work, in dollars."
+      },
+      "median_hours_to_merge": {
+        "type": "number",
+        "description": "Median hours from opening to merge."
+      },
+      "merge_rate_90d": {
+        "type": "integer",
+        "description": "Share of your pull requests closed in the last 90 days that were merged, 0 to 100."
+      },
+      "merged": {
+        "type": "integer",
+        "description": "Pull requests merged in that time."
+      },
+      "merged_30d": {
+        "type": "integer",
+        "description": "Merged in the last 30 days."
+      },
+      "merged_last_week": {
+        "type": "integer",
+        "description": "Merged last week."
+      },
+      "merged_prev_30d": {
+        "type": "integer",
+        "description": "Merged in the 30 days before that."
+      },
+      "merged_this_week": {
+        "type": "integer",
+        "description": "Merged this week."
+      },
+      "oldest_open_days": {
+        "type": "integer",
+        "description": "Age of the oldest open one, in days."
+      },
+      "open": {
+        "type": "integer",
+        "description": "Your pull requests open now."
+      },
+      "prs": {
+        "type": "array",
+        "description": "The merged pull requests, newest first.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "agent_sessions": {
+              "type": "integer",
+              "description": "Agent sessions on its branch."
+            },
+            "ai_marked": {
+              "type": "string",
+              "description": "The AI tool it's marked as made with, or `none`."
+            },
+            "branch": {
+              "type": "string",
+              "description": "Its branch."
+            },
+            "cost_usd": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "API-equivalent cost of those sessions, in dollars; null without any."
+            },
+            "estimated_cost_usd": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Estimated cost including related agent work, in dollars; null when unknown."
+            },
+            "hours_to_merge": {
+              "type": "number",
+              "description": "Hours from opening to merge."
+            },
+            "merged": {
+              "type": "string",
+              "description": "When it was merged (YYYY-MM-DD)."
+            },
+            "pr": {
+              "type": "string",
+              "description": "The pull request (OWNER/NAME#NUMBER)."
+            },
+            "title": {
+              "type": "string",
+              "description": "Its title."
+            }
+          },
+          "required": [
+            "agent_sessions",
+            "ai_marked",
+            "branch",
+            "cost_usd",
+            "estimated_cost_usd",
+            "hours_to_merge",
+            "merged",
+            "pr",
+            "title"
+          ]
+        }
+      },
+      "reviews_30d": {
+        "type": "integer",
+        "description": "Reviews you gave in the last 30 days."
+      },
+      "reviews_prev_30d": {
+        "type": "integer",
+        "description": "Reviews you gave in the 30 days before that."
+      },
+      "this_week": {
+        "type": "array",
+        "description": "Merged pull requests per day this week.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "The day (YYYY-MM-DD)."
+            },
+            "future": {
+              "type": "boolean",
+              "description": "Whether the day is still to come."
+            },
+            "merged": {
+              "type": "integer",
+              "description": "Merged that day."
+            }
+          },
+          "required": [
+            "date",
+            "future",
+            "merged"
+          ]
+        }
+      },
+      "weeks": {
+        "type": "array",
+        "description": "Merged pull requests per week, oldest first.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "merged": {
+              "type": "integer",
+              "description": "Merged that week."
+            },
+            "start": {
+              "type": "string",
+              "description": "The week's first day (YYYY-MM-DD)."
+            }
+          },
+          "required": [
+            "merged",
+            "start"
+          ]
+        }
+      },
+      "with_agent_sessions": {
+        "type": "integer",
+        "description": "Merged pull requests with agent sessions on their branch."
+      }
+    },
+    "required": [
+      "ai_marked",
+      "ai_share_percent",
+      "by_repo",
+      "commits_30d",
+      "cost_per_pr_usd",
+      "cost_usd",
+      "days",
+      "decided_90d",
+      "estimated_cost_per_pr_usd",
+      "estimated_cost_usd",
+      "median_hours_to_merge",
+      "merge_rate_90d",
+      "merged",
+      "merged_30d",
+      "merged_last_week",
+      "merged_prev_30d",
+      "merged_this_week",
+      "oldest_open_days",
+      "open",
+      "prs",
+      "reviews_30d",
+      "reviews_prev_30d",
+      "this_week",
+      "weeks",
+      "with_agent_sessions"
+    ]
+  }
+}

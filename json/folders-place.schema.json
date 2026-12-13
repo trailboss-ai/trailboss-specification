@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json folders place",
+  "type": "array",
+  "description": "Which folder each space given ([{id, cwd, machine}]) goes in: filed by hand, else by the most specific rule, else the top level.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "The space's id, as given."
+      },
+      "folder": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The folder id, or null for the top level."
+      },
+      "by": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "`hand`, `rule`, or null when nothing placed it."
+      },
+      "rule": {
+        "type": "string",
+        "description": "The rule that placed it, when `by` is `rule`."
+      }
+    },
+    "required": [
+      "id",
+      "folder",
+      "by"
+    ]
+  }
+}
