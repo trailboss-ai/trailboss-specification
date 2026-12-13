@@ -32,12 +32,18 @@
         "description": "A short note to show with the row, such as an error; empty when there's nothing to say."
       },
       "pace": {
-        "type": "string",
-        "description": "Where use is headed by the reset at the rate so far, as text; a warning sign when over 100%."
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Where use is headed by the reset at the rate so far, as text; a warning sign when over 100%; null when unknown."
       },
       "pace_percent": {
-        "type": "number",
-        "description": "pace as a number; over 100 means the window runs out before it resets."
+        "type": [
+          "null",
+          "number"
+        ],
+        "description": "pace as a number; over 100 means the window runs out before it resets; null when unknown."
       },
       "plan": {
         "type": [
@@ -51,12 +57,18 @@
         "description": "The provider (`claude`, `codex`, `cursor`, ...)."
       },
       "resets_at": {
-        "type": "integer",
-        "description": "When the window resets, in seconds since the epoch."
+        "type": [
+          "null",
+          "integer"
+        ],
+        "description": "When the window resets, in seconds since the epoch; null when unknown."
       },
       "resets_in": {
-        "type": "string",
-        "description": "How long until it resets (\"2h 10m\")."
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "How long until it resets (\"2h 10m\"); null when unknown."
       },
       "used": {
         "type": "string",

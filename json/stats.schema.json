@@ -8,25 +8,14 @@
     "properties": {
       "ai_marked": {
         "type": "object",
-        "description": "Merged pull requests by the AI tool they're marked as made with, or `none`.",
-        "properties": {
-          "claude": {
-            "type": "integer",
-            "description": "Marked as made with Claude."
-          },
-          "none": {
-            "type": "integer",
-            "description": "Not marked as AI-made."
-          }
-        },
-        "required": [
-          "claude",
-          "none"
-        ]
+        "description": "Merged pull requests by the AI tool they're marked as made with (its name as the key), or `none`."
       },
       "ai_share_percent": {
-        "type": "integer",
-        "description": "Share of merged pull requests marked as AI-made, 0 to 100."
+        "type": [
+          "null",
+          "integer"
+        ],
+        "description": "Share of merged pull requests marked as AI-made, 0 to 100; null without merged pull requests."
       },
       "by_repo": {
         "type": "array",
@@ -59,8 +48,11 @@
         "description": "Your commits in the last 30 days."
       },
       "cost_per_pr_usd": {
-        "type": "number",
-        "description": "cost_usd per pull request with agent sessions, in dollars."
+        "type": [
+          "null",
+          "number"
+        ],
+        "description": "cost_usd per pull request with agent sessions, in dollars; null when none has agent sessions."
       },
       "cost_usd": {
         "type": "number",
@@ -75,20 +67,29 @@
         "description": "Pull requests merged or closed in the last 90 days."
       },
       "estimated_cost_per_pr_usd": {
-        "type": "number",
-        "description": "estimated_cost_usd per pull request, in dollars."
+        "type": [
+          "null",
+          "number"
+        ],
+        "description": "estimated_cost_usd per pull request, in dollars; null when none has an estimate."
       },
       "estimated_cost_usd": {
         "type": "number",
         "description": "Estimated cost including related agent work, in dollars."
       },
       "median_hours_to_merge": {
-        "type": "number",
-        "description": "Median hours from opening to merge."
+        "type": [
+          "null",
+          "number"
+        ],
+        "description": "Median hours from opening to merge; null without merges in the last 30 days."
       },
       "merge_rate_90d": {
-        "type": "integer",
-        "description": "Share of your pull requests closed in the last 90 days that were merged, 0 to 100."
+        "type": [
+          "null",
+          "integer"
+        ],
+        "description": "Share of your pull requests closed in the last 90 days that were merged, 0 to 100; null when none was decided."
       },
       "merged": {
         "type": "integer",
@@ -111,8 +112,11 @@
         "description": "Merged this week."
       },
       "oldest_open_days": {
-        "type": "integer",
-        "description": "Age of the oldest open one, in days."
+        "type": [
+          "null",
+          "integer"
+        ],
+        "description": "Age of the oldest open one, in days; null with none open."
       },
       "open": {
         "type": "integer",
@@ -151,8 +155,11 @@
               "description": "Estimated cost including related agent work, in dollars; null when unknown."
             },
             "hours_to_merge": {
-              "type": "number",
-              "description": "Hours from opening to merge."
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Hours from opening to merge; null when unknown."
             },
             "merged": {
               "type": "string",
