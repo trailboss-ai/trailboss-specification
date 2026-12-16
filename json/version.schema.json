@@ -15,6 +15,13 @@
     "tier": {
       "type": "string",
       "description": "The CLI's tier: free, or a paid tier's name. A paid command refuses on free. Older CLIs print it only on a paid tier: treat a missing tier as free."
+    },
+    "token_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The file where `trailboss serve` keeps its token for the index this command uses (the default one unless --db names another), whether or not a server has made it yet. Read it to talk to a server already running. Null when there's no data folder; older CLIs leave it out."
     }
   },
   "required": [

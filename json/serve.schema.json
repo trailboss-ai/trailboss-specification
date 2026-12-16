@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "trailboss --json serve",
   "type": "object",
-  "description": "Paid tier (`serve` refuses on free). The one line `serve` prints once it's listening; it then keeps running.",
+  "description": "The one line `serve` prints once it's listening; it then keeps running.",
   "properties": {
     "url": {
       "type": "string",

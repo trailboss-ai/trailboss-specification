@@ -1,5 +1,6 @@
 {
   "api": 1,
   "version": "0.3.0",
-  "tier": "free"
+  "tier": "free",
+  "token_file": "/home/user/.local/share/trailboss/serve-token"
 }

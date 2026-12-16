@@ -1,6 +1,6 @@
 # trailboss serve
 
-`trailboss serve` runs a local HTTP server for frontends. It's in a paid tier: on free, `serve` refuses, so a frontend runs the CLI instead (the answers are the same). Each endpoint answers exactly what one command prints with `--json`, byte for byte (the trailing newline included), so the schemas in [../json/](../json/) describe the bodies, and a frontend can move between running the CLI and asking the server without changing how it reads the answers.
+`trailboss serve` runs a local HTTP server for frontends. On the free tier it answers every endpoint but the paid commands' (`/task`, `/queue`), which refuse with `404` and a message naming the tier, as the CLI does. Each endpoint answers exactly what one command prints with `--json`, byte for byte (the trailing newline included), so the schemas in [../json/](../json/) describe the bodies, and a frontend can move between running the CLI and asking the server without changing how it reads the answers.
 
 Every endpoint is a `GET`, and no request types into an agent, starts one or changes your settings. One endpoint, [`/events`](#the-event-stream), streams what `trailboss watch` reports; while a client follows it, the server watches as `trailboss watch` does, with the same effects (see there).
 
@@ -75,7 +75,7 @@ Every `--interval` seconds the server sends what changed, as `trailboss watch` r
 - One event per item of `trailboss --json events`' `events` array: the event's name is the item's `kind` (`needs_you`, `turn_finished`, `finished`, `ended`, `same_folder`, `stuck`, `clash`, `spend_alert`; more may be added, so skip names you don't know), and its `data` is the item, as one line of JSON.
 - Then a `live` event, whose `data` is the agents' rows: the `live` array of `trailboss --json events`. A client redraws from it and never needs to ask `/live` again.
 
-The [events schema](../json/events.schema.json) describes both. Lines starting with `:` are comments that keep a quiet connection open; ignore them.
+The [events schema](../json/events.schema.json) describes both. Lines starting with `:` are comments that keep a quiet connection open; ignore them. A followed connection never goes more than 15 seconds without sending something, an event or a comment, so a client that has received nothing for several times that can take the connection as dropped, close it and reconnect with `Last-Event-ID`.
 
 ```text
 id: 1795320000000-41

@@ -8,7 +8,7 @@
     "properties": {
       "action": {
         "type": "string",
-        "description": "What happened: `resumed`, `told parent`, `skipped` (detail says why) or `run it yourself` (detail is the command); with --dry-run, `would type` or `would tell parent`."
+        "description": "What happened: `resumed`, `told parent`, `skipped` (detail says why), `run it yourself` (detail is the command) or `forgotten` (a lost session that can never come back, or one you forgot with --forget; detail says why); with --dry-run, or --forget without --yes, `would type`, `would tell parent` or `would forget`."
       },
       "agent": {
         "type": "string",

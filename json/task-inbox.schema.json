@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json task inbox",
+  "type": "array",
+  "description": "Paid tier (`task` refuses on free). The tasks waiting on you to accept or reject, most ready first; empty when none.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "rank": {
+        "type": "integer",
+        "description": "Its place in the inbox, 1 first. Keep this order."
+      },
+      "n": {
+        "type": "integer",
+        "description": "The task's number."
+      },
+      "state": {
+        "type": "string",
+        "description": "ready, reviewing or missing (its worktree is gone); more may be added. Show a state you don't know as is."
+      },
+      "detail": {
+        "type": "string",
+        "description": "Why it's in that state, for people."
+      },
+      "title": {
+        "type": "string",
+        "description": "The task's title: its brief's first line."
+      },
+      "commits": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Commits on its branch; null when unknown."
+      },
+      "diffstat": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Its diff's size; null when unknown.",
+        "properties": {
+          "files": {
+            "type": "integer",
+            "description": "Files changed."
+          },
+          "added": {
+            "type": "integer",
+            "description": "Lines added."
+          },
+          "removed": {
+            "type": "integer",
+            "description": "Lines removed."
+          }
+        }
+      },
+      "checks": {
+        "type": "object",
+        "description": "The checks seen: passed, failed and stale (run before its latest commit).",
+        "properties": {
+          "passed": {
+            "type": "integer",
+            "description": "Passed since its latest commit."
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Failed since its latest commit."
+          },
+          "stale": {
+            "type": "integer",
+            "description": "Run before its latest commit."
+          }
+        }
+      },
+      "review": {
+        "type": "object",
+        "description": "Its review.",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "off, none (no reviewer yet), working, no notes, stale (for an older commit) or notes; more may be added."
+          }
+        }
+      },
+      "clash": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why it clashes with other open work; null when it doesn't."
+      },
+      "spent_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Dollars spent; null without a budget."
+      },
+      "budget_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Its budget in dollars; null without one."
+      },
+      "over_budget": {
+        "type": "boolean",
+        "description": "Whether it spent past its budget."
+      },
+      "waiting_ms": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "How long it has waited, in milliseconds; null when unknown."
+      },
+      "can_accept": {
+        "type": "boolean",
+        "description": "Whether accept would take it now."
+      },
+      "warnings": {
+        "type": "array",
+        "description": "What to look at before accepting, for people.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "next": {
+        "type": "object",
+        "description": "What to run next.",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The command line to suggest; it changes nothing without --yes."
+          },
+          "why": {
+            "type": "string",
+            "description": "Why, for people."
+          }
+        }
+      }
+    },
+    "required": [
+      "rank",
+      "n",
+      "state",
+      "detail",
+      "title",
+      "commits",
+      "diffstat",
+      "checks",
+      "review",
+      "clash",
+      "spent_usd",
+      "budget_usd",
+      "over_budget",
+      "waiting_ms",
+      "can_accept",
+      "warnings",
+      "next"
+    ]
+  }
+}

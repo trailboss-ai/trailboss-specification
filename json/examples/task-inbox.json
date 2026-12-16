@@ -1,0 +1,70 @@
+[
+  {
+    "rank": 1,
+    "n": 3,
+    "state": "ready",
+    "detail": "at rest with commits",
+    "title": "Add a retry to the fetch",
+    "commits": 2,
+    "diffstat": {
+      "files": 3,
+      "added": 48,
+      "removed": 6
+    },
+    "checks": {
+      "passed": 1,
+      "failed": 0,
+      "stale": 0
+    },
+    "review": {
+      "state": "off"
+    },
+    "clash": null,
+    "spent_usd": 1.2,
+    "budget_usd": 5.0,
+    "over_budget": false,
+    "waiting_ms": 5400000,
+    "can_accept": true,
+    "warnings": [],
+    "next": {
+      "command": "trailboss task accept 3",
+      "why": "accept goes through and nothing stands out"
+    }
+  },
+  {
+    "rank": 2,
+    "n": 1,
+    "state": "ready",
+    "detail": "at rest with commits",
+    "title": "Split the parser module",
+    "commits": 4,
+    "diffstat": {
+      "files": 7,
+      "added": 310,
+      "removed": 280
+    },
+    "checks": {
+      "passed": 0,
+      "failed": 1,
+      "stale": 1
+    },
+    "review": {
+      "state": "notes"
+    },
+    "clash": "same lines as task 3: src/lib.rs",
+    "spent_usd": null,
+    "budget_usd": null,
+    "over_budget": false,
+    "waiting_ms": 15400000,
+    "can_accept": true,
+    "warnings": [
+      "check failed: cargo test",
+      "no check passed since its latest commit",
+      "clashes: same lines as task 3: src/lib.rs"
+    ],
+    "next": {
+      "command": "trailboss task report 1",
+      "why": "send the review's notes back to its agent"
+    }
+  }
+]
