@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json send",
+  "type": "array",
+  "description": "One row per chosen agent: what became of the message for it. The message itself is never in the output.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "would send (without --yes), sent, held (the agent holds it until its turn ends), no reaction, skipped (detail says why); more may be added. Show an action you don't know as is."
+      },
+      "agent": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The agent; null for a selector that found no agent."
+      },
+      "detail": {
+        "type": "string",
+        "description": "What it found, in words, for display."
+      },
+      "where": {
+        "type": "string",
+        "description": "The agent's terminal, as `live` shows it; the selector as given when it found no agent."
+      }
+    },
+    "required": [
+      "action",
+      "agent",
+      "detail",
+      "where"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json scan",
+  "type": "array",
+  "description": "Brings the session index up to date, and reports each agent source: one row per source.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "bytes": {
+        "type": "integer",
+        "description": "Bytes read this time."
+      },
+      "enabled": {
+        "type": "boolean",
+        "description": "Whether it's read."
+      },
+      "errors": {
+        "type": "integer",
+        "description": "Files that couldn't be read."
+      },
+      "files": {
+        "type": "integer",
+        "description": "Session files found."
+      },
+      "label": {
+        "type": "string",
+        "description": "Its display name."
+      },
+      "read": {
+        "type": "integer",
+        "description": "Files read this time."
+      },
+      "roots": {
+        "type": "array",
+        "description": "The folders its sessions are read from.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "source": {
+        "type": "string",
+        "description": "The source's id (`claude`, `codex`, `pi`, ...)."
+      },
+      "status": {
+        "type": "string",
+        "description": "`ok`, `disabled`, `missing` (none of its folders exist), `empty` (no session files) or `error` (see warnings)."
+      },
+      "warnings": {
+        "type": "array",
+        "description": "Problems to show the user, as text."
+      }
+    },
+    "required": [
+      "bytes",
+      "enabled",
+      "errors",
+      "files",
+      "label",
+      "read",
+      "roots",
+      "source",
+      "status",
+      "warnings"
+    ]
+  }
+}

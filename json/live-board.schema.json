@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json live --board",
+  "type": "object",
+  "description": "The agents running now, grouped by state, as `live --board` shows them; takes the same --pin, --unpin, --settle, --unsettle, --quiet and --unquiet as `live`.",
+  "properties": {
+    "groups": {
+      "type": "array",
+      "description": "Every state, in this order, even with no rows: needs_you, working, done, idle, failed, stopped (a terminal whose agent is gone); more may be added. Within a group, pinned rows first.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "One of the states above."
+          },
+          "rows": {
+            "type": "array",
+            "description": "The group's rows.",
+            "items": {
+              "type": "object",
+              "description": "A `live` row (see live), plus its sub-agents at work.",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "description": "As on `live`."
+                },
+                "agent": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "As on `live`."
+                },
+                "status": {
+                  "type": "string",
+                  "description": "As on `live`."
+                },
+                "needs": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "What it waits for, shortened (as on `live`)."
+                },
+                "needs_kind": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "As on `live`."
+                },
+                "subagents": {
+                  "type": "array",
+                  "description": "Rows it started that are at work, each a row like this one with its own `subagents`; they aren't listed again in the working group.",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "where",
+                "status",
+                "subagents"
+              ]
+            }
+          }
+        },
+        "required": [
+          "state",
+          "rows"
+        ]
+      }
+    },
+    "folded": {
+      "type": "object",
+      "description": "Agents at rest for a while, not pinned or settled: the text table shows them as one \"+N at rest\" line. Empty with --all.",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "How many."
+        },
+        "rows": {
+          "type": "array",
+          "description": "Their rows.",
+          "items": {
+            "type": "object",
+            "description": "A `live` row (see live).",
+            "properties": {
+              "where": {
+                "type": "string",
+                "description": "As on `live`."
+              },
+              "status": {
+                "type": "string",
+                "description": "As on `live`."
+              }
+            },
+            "required": [
+              "where",
+              "status"
+            ]
+          }
+        }
+      },
+      "required": [
+        "count",
+        "rows"
+      ]
+    },
+    "settled": {
+      "type": "object",
+      "description": "Agents settled with `live --settle` and not back yet; they come back when they need you, or with `live --unsettle`.",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "How many."
+        },
+        "rows": {
+          "type": "array",
+          "description": "Their rows.",
+          "items": {
+            "type": "object",
+            "description": "A `live` row (see live).",
+            "properties": {
+              "where": {
+                "type": "string",
+                "description": "As on `live`."
+              },
+              "status": {
+                "type": "string",
+                "description": "As on `live`."
+              }
+            },
+            "required": [
+              "where",
+              "status"
+            ]
+          }
+        }
+      },
+      "required": [
+        "count",
+        "rows"
+      ]
+    }
+  },
+  "required": [
+    "groups",
+    "folded",
+    "settled"
+  ]
+}

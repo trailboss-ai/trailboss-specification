@@ -1,0 +1,8 @@
+{
+  "parent": "claude:5b2c9e41-7a10-4c3e-8f2d-0e1a2b3c4d5e",
+  "rows": [],
+  "next": [],
+  "notes": [
+    "gh isn't signed in (`gh auth login`): PR, CI and review fields unknown"
+  ]
+}

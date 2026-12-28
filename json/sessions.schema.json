@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json sessions",
+  "type": "array",
+  "description": "Recent sessions of every agent, newest first.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "agent": {
+        "type": "string",
+        "description": "The agent the session belongs to (`claude`, `codex`, `pi`, ...)."
+      },
+      "cost_usd": {
+        "type": [
+          "null",
+          "number"
+        ],
+        "description": "What it would cost at API list prices, in dollars; null when unknown."
+      },
+      "cwd": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The folder it ran in; null when unknown."
+      },
+      "ended": {
+        "type": "string",
+        "description": "When it last had activity (ISO 8601, UTC)."
+      },
+      "first_prompt": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Your first prompt to it; null when there is none."
+      },
+      "git_branch": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The git branch it ran on; null when unknown."
+      },
+      "id": {
+        "type": "string",
+        "description": "The session's id; with `agent`, what other commands take as AGENT:ID."
+      },
+      "path": {
+        "type": "string",
+        "description": "Its transcript file."
+      },
+      "reported_cost_usd": {
+        "type": [
+          "null",
+          "number"
+        ],
+        "description": "The cost the agent itself reported, in dollars; null when it reports none."
+      },
+      "resume_argv": {
+        "type": "array",
+        "description": "The command line that reopens it, run in `cwd`.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "started": {
+        "type": "string",
+        "description": "When it started (ISO 8601, UTC)."
+      },
+      "title": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "Its title; null when it has none."
+      },
+      "tokens": {
+        "type": "integer",
+        "description": "Tokens it used in total."
+      },
+      "unpriced": {
+        "type": "integer",
+        "description": "Responses from models with no known price, left out of cost_usd."
+      }
+    },
+    "required": [
+      "agent",
+      "cost_usd",
+      "cwd",
+      "ended",
+      "first_prompt",
+      "git_branch",
+      "id",
+      "path",
+      "reported_cost_usd",
+      "resume_argv",
+      "started",
+      "title",
+      "tokens",
+      "unpriced"
+    ]
+  }
+}

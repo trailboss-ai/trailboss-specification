@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/home/user/code/api/client.py",
+    "edits": 4,
+    "last": "2026-11-03T18:22:10.000Z",
+    "before": "backup",
+    "exists": true,
+    "differs": true,
+    "later": []
+  },
+  {
+    "path": "/home/user/code/api/retry.py",
+    "edits": 1,
+    "last": "2026-11-03T18:20:02.000Z",
+    "before": "created",
+    "exists": true,
+    "differs": true,
+    "later": [
+      {
+        "agent": "codex",
+        "session": "0199bbbb-cccc-7ddd-8eee-ffff00001111",
+        "ts": "2026-11-03T18:40:00.000Z",
+        "title": "Write tests for the retry policy"
+      }
+    ]
+  }
+]

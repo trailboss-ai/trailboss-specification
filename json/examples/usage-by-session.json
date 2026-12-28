@@ -1,0 +1,35 @@
+[
+  {
+    "cache_read": 1000,
+    "cache_write": 200,
+    "cost_usd": 60.0,
+    "input": 10,
+    "key": "0f6c1a2e-1111-4aaa-8bbb-000000000001",
+    "output": 2000050,
+    "responses": 3,
+    "total": 2001260,
+    "unpriced": 0
+  },
+  {
+    "cache_read": 7000,
+    "cache_write": 500,
+    "cost_usd": 0.02,
+    "input": 4430,
+    "key": "s-normal",
+    "output": 875,
+    "responses": 6,
+    "total": 12805,
+    "unpriced": 0
+  },
+  {
+    "cache_read": 1600,
+    "cache_write": 0,
+    "cost_usd": 0.01,
+    "input": 700,
+    "key": "0199aaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee",
+    "output": 130,
+    "responses": 3,
+    "total": 2430,
+    "unpriced": 0
+  }
+]

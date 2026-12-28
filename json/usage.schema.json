@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json usage",
+  "type": "array",
+  "description": "Token use and API-equivalent cost, one row per day, model, project or session (`--by`).",
+  "items": {
+    "type": "object",
+    "properties": {
+      "cache_read": {
+        "type": "integer",
+        "description": "Tokens read from the prompt cache."
+      },
+      "cache_write": {
+        "type": "integer",
+        "description": "Tokens written to the prompt cache."
+      },
+      "cost_usd": {
+        "type": "number",
+        "description": "What it would cost at API list prices, in dollars."
+      },
+      "input": {
+        "type": "integer",
+        "description": "Input tokens."
+      },
+      "key": {
+        "type": "string",
+        "description": "What the row adds up, by --by: day, the local date (YYYY-MM-DD); model, the model's name; project, the folder (\"?\" when unknown); session, the session id (without the AGENT: prefix); all, \"all\"."
+      },
+      "output": {
+        "type": "integer",
+        "description": "Output tokens."
+      },
+      "responses": {
+        "type": "integer",
+        "description": "Model responses counted."
+      },
+      "total": {
+        "type": "integer",
+        "description": "All of the above tokens together."
+      },
+      "unpriced": {
+        "type": "integer",
+        "description": "Responses from models with no known price, left out of cost_usd."
+      }
+    },
+    "required": [
+      "cache_read",
+      "cache_write",
+      "cost_usd",
+      "input",
+      "key",
+      "output",
+      "responses",
+      "total",
+      "unpriced"
+    ]
+  }
+}

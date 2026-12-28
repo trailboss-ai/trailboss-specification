@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json serve",
+  "type": "object",
+  "description": "The one line `serve` prints once it's listening; it then keeps running.",
+  "properties": {
+    "url": {
+      "type": "string",
+      "description": "Where the server answers: http://127.0.0.1:<port>/"
+    },
+    "port": {
+      "type": "integer",
+      "description": "The port it listens on."
+    },
+    "token_file": {
+      "type": "string",
+      "description": "The file holding the token every request needs (readable by its owner only)."
+    },
+    "open_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The URL with the token in its fragment (#token=…) when this start made a new token; null otherwise."
+    }
+  },
+  "required": [
+    "url",
+    "port",
+    "token_file",
+    "open_url"
+  ]
+}

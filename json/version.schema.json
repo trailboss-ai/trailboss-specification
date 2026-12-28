@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json version",
+  "type": "object",
+  "description": "The CLI's version, and the version of its --json output.",
+  "properties": {
+    "api": {
+      "type": "integer",
+      "description": "The --json output's version: it goes up only when a field is renamed or removed."
+    },
+    "version": {
+      "type": "string",
+      "description": "The CLI's version."
+    },
+    "tier": {
+      "type": "string",
+      "description": "The CLI's tier: free, or a paid tier's name. Older CLIs print it only on a paid tier: treat a missing tier as free."
+    },
+    "token_file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The file where `trailboss serve` keeps its token for the index this command uses (the default one unless --db names another), whether or not a server has made it yet. Read it to talk to a server already running. Null when there's no data folder; older CLIs leave it out."
+    }
+  },
+  "required": [
+    "api",
+    "version",
+    "tier"
+  ]
+}

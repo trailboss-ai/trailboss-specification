@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json review",
+  "type": "array",
+  "description": "The agent sessions that changed files, one row each.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "agent": {
+        "type": "string",
+        "description": "The agent (claude, codex, ...)."
+      },
+      "cwd": {
+        "type": "string",
+        "description": "The folder it ran in."
+      },
+      "edits": {
+        "type": "integer",
+        "description": "How many edits it made."
+      },
+      "files": {
+        "type": "integer",
+        "description": "How many files it changed."
+      },
+      "last": {
+        "type": "string",
+        "description": "When it last changed a file (ISO 8601)."
+      },
+      "session": {
+        "type": "string",
+        "description": "The session's id, without the agent."
+      },
+      "title": {
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "The session's title; null without one."
+      }
+    },
+    "required": [
+      "agent",
+      "cwd",
+      "edits",
+      "files",
+      "last",
+      "session",
+      "title"
+    ]
+  }
+}

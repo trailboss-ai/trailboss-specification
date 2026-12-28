@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json review AGENT:ID",
+  "type": "array",
+  "description": "The files one session changed, one row each: what each was before, and whether it still differs.",
+  "items": {
+    "type": "object",
+    "properties": {
+      "before": {
+        "type": "string",
+        "description": "What the file was before the session: backup (it existed and can be restored), created (the session made it), unknown, or backup missing; more may be added."
+      },
+      "differs": {
+        "type": "boolean",
+        "description": "Whether the file now differs from what it was before."
+      },
+      "edits": {
+        "type": "integer",
+        "description": "How many edits the session made to it."
+      },
+      "exists": {
+        "type": "boolean",
+        "description": "Whether the file still exists."
+      },
+      "last": {
+        "type": "string",
+        "description": "When the session last changed it (ISO 8601)."
+      },
+      "later": {
+        "type": "array",
+        "description": "Other sessions that changed the file since; empty when none.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "agent": {
+              "type": "string",
+              "description": "That session's agent."
+            },
+            "session": {
+              "type": "string",
+              "description": "That session's id, without the agent."
+            },
+            "title": {
+              "type": "string",
+              "description": "That session's title."
+            },
+            "ts": {
+              "type": "string",
+              "description": "When it changed the file (ISO 8601)."
+            }
+          },
+          "required": [
+            "agent",
+            "session",
+            "title",
+            "ts"
+          ]
+        }
+      },
+      "path": {
+        "type": "string",
+        "description": "The file's path."
+      }
+    },
+    "required": [
+      "before",
+      "differs",
+      "edits",
+      "exists",
+      "last",
+      "later",
+      "path"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json delete",
+  "type": "array",
+  "description": "Deletes a session's transcript file for good (with --yes; without it, shows what would go).",
+  "items": {
+    "type": "object",
+    "properties": {
+      "deleted": {
+        "type": "boolean",
+        "description": "Whether it was deleted: false without --yes."
+      },
+      "path": {
+        "type": "string",
+        "description": "The transcript file."
+      }
+    },
+    "required": [
+      "deleted",
+      "path"
+    ]
+  }
+}

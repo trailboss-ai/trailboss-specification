@@ -1,0 +1,587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trailboss --json insights",
+  "type": "object",
+  "description": "Usage insights: lifetime totals and streaks, a year's heatmap, weekly tokens by model, and a model leaderboard against the previous period.",
+  "properties": {
+    "chart": {
+      "type": "object",
+      "description": "Tokens by model per week, for the 26 weeks ending with the period (after the filters).",
+      "properties": {
+        "models": {
+          "type": "array",
+          "description": "The models shown, most tokens first, then \"Other\" when other models had use.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "weeks": {
+          "type": "array",
+          "description": "The weeks, oldest first.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parts": {
+                "type": "object",
+                "description": "Tokens per model that week, keyed by the names in `models`; models without use that week are left out."
+              },
+              "start": {
+                "type": "string",
+                "description": "The week's first day (YYYY-MM-DD)."
+              },
+              "total": {
+                "type": "integer",
+                "description": "Its tokens."
+              }
+            },
+            "required": [
+              "parts",
+              "start",
+              "total"
+            ]
+          }
+        }
+      },
+      "required": [
+        "models",
+        "weeks"
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "description": "The --provider and --model filters, and the choices for each.",
+      "properties": {
+        "model": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The --model filter; null without one."
+        },
+        "models": {
+          "type": "array",
+          "description": "Models with usage in the period (under the provider filter), most tokens first.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sessions": {
+                "type": "integer",
+                "description": "Its sessions in the period."
+              },
+              "tokens": {
+                "type": "integer",
+                "description": "Its tokens in the period."
+              },
+              "value": {
+                "type": "string",
+                "description": "The name to pass to the filter."
+              }
+            },
+            "required": [
+              "sessions",
+              "tokens",
+              "value"
+            ]
+          }
+        },
+        "provider": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "The --provider filter; null without one."
+        },
+        "providers": {
+          "type": "array",
+          "description": "Providers with usage in the period (under the model filter), most tokens first.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sessions": {
+                "type": "integer",
+                "description": "Its sessions in the period."
+              },
+              "tokens": {
+                "type": "integer",
+                "description": "Its tokens in the period."
+              },
+              "value": {
+                "type": "string",
+                "description": "The name to pass to the filter."
+              }
+            },
+            "required": [
+              "sessions",
+              "tokens",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "model",
+        "models",
+        "provider",
+        "providers"
+      ]
+    },
+    "from": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "The period's first day (YYYY-MM-DD); null for --period all."
+    },
+    "heatmap": {
+      "type": "object",
+      "description": "Daily usage for the last 53 weeks, ending today.",
+      "properties": {
+        "before": {
+          "type": "integer",
+          "description": "Tokens before `start`."
+        },
+        "sessions": {
+          "type": "array",
+          "description": "Sessions per day from `start`.",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "start": {
+          "type": "string",
+          "description": "The first day (YYYY-MM-DD), at the start of a week."
+        },
+        "tokens": {
+          "type": "array",
+          "description": "Tokens per day from `start`.",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "before",
+        "sessions",
+        "start",
+        "tokens"
+      ]
+    },
+    "include_cache": {
+      "type": "boolean",
+      "description": "Whether token counts include cache reads and writes (false with --no-cache)."
+    },
+    "leaderboard": {
+      "type": "object",
+      "description": "Models by tokens in the period (after the filters).",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "How many models had usage."
+        },
+        "rows": {
+          "type": "array",
+          "description": "The top models, most tokens first.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "change_percent": {
+                "type": [
+                  "null",
+                  "number",
+                  "string"
+                ],
+                "description": "Tokens against the previous period, in percent; \"new\" when it had none then; null for --period all."
+              },
+              "cost_usd": {
+                "type": "number",
+                "description": "Its API-equivalent cost, in dollars."
+              },
+              "model": {
+                "type": "string",
+                "description": "The model's name."
+              },
+              "other_providers": {
+                "type": "integer",
+                "description": "How many other providers served it."
+              },
+              "previous_tokens": {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "description": "Its tokens in the previous period; null for --period all."
+              },
+              "provider": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "The provider with most of its tokens; null when unknown."
+              },
+              "rank": {
+                "type": "integer",
+                "description": "Its place, from 1."
+              },
+              "sessions": {
+                "type": "integer",
+                "description": "Its sessions in the period."
+              },
+              "tokens": {
+                "type": "integer",
+                "description": "Its tokens in the period."
+              }
+            },
+            "required": [
+              "change_percent",
+              "cost_usd",
+              "model",
+              "other_providers",
+              "previous_tokens",
+              "provider",
+              "rank",
+              "sessions",
+              "tokens"
+            ]
+          }
+        },
+        "sessions": {
+          "type": "integer",
+          "description": "Sessions in the period."
+        },
+        "tokens": {
+          "type": "integer",
+          "description": "Their tokens together."
+        }
+      },
+      "required": [
+        "count",
+        "rows",
+        "sessions",
+        "tokens"
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "description": "All-time figures.",
+      "properties": {
+        "current_streak_days": {
+          "type": "integer",
+          "description": "Days in a row with usage up to today."
+        },
+        "lifetime_cost_usd": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "API-equivalent cost ever, in dollars; null without usage."
+        },
+        "lifetime_reasoning": {
+          "type": "integer",
+          "description": "Reasoning tokens ever."
+        },
+        "lifetime_sessions": {
+          "type": "integer",
+          "description": "Sessions ever."
+        },
+        "lifetime_tokens": {
+          "type": "integer",
+          "description": "Tokens ever."
+        },
+        "longest_streak_days": {
+          "type": "integer",
+          "description": "The most days in a row with usage."
+        },
+        "longest_task_ms": {
+          "type": [
+            "null",
+            "integer"
+          ],
+          "description": "The longest single agent turn, in ms; null when unknown."
+        },
+        "peak_day": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "description": "The day with the most tokens; null without usage.",
+          "properties": {
+            "date": {
+              "type": "string",
+              "description": "The day (YYYY-MM-DD)."
+            },
+            "tokens": {
+              "type": "integer",
+              "description": "Its tokens."
+            }
+          },
+          "required": [
+            "date",
+            "tokens"
+          ]
+        }
+      },
+      "required": [
+        "current_streak_days",
+        "lifetime_cost_usd",
+        "lifetime_reasoning",
+        "lifetime_sessions",
+        "lifetime_tokens",
+        "longest_streak_days",
+        "longest_task_ms",
+        "peak_day"
+      ]
+    },
+    "period": {
+      "type": "string",
+      "description": "The period shown: `week`, `month`, `year` or `all`."
+    },
+    "previous": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "The period before, that the leaderboard compares with; null for --period all.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Its first day (YYYY-MM-DD)."
+        },
+        "to": {
+          "type": "string",
+          "description": "Its last day (YYYY-MM-DD)."
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "to": {
+      "type": "string",
+      "description": "The period's last day (YYYY-MM-DD)."
+    },
+    "today": {
+      "type": "string",
+      "description": "Today (YYYY-MM-DD)."
+    },
+    "totals": {
+      "type": "object",
+      "description": "Token detail for all time and for one day.",
+      "properties": {
+        "all": {
+          "type": "object",
+          "description": "All time.",
+          "properties": {
+            "cache_hit_rate": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Cache reads as a share of input plus cache reads, in percent; null without input."
+            },
+            "cache_read": {
+              "type": "integer",
+              "description": "Tokens read from the prompt cache."
+            },
+            "cache_write": {
+              "type": "integer",
+              "description": "Tokens written to the prompt cache."
+            },
+            "cost_usd": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "API-equivalent cost, in dollars; null when there's no usage."
+            },
+            "input": {
+              "type": "integer",
+              "description": "Input tokens."
+            },
+            "output": {
+              "type": "integer",
+              "description": "Output tokens."
+            },
+            "reasoning": {
+              "type": "integer",
+              "description": "Reasoning tokens."
+            },
+            "sessions": {
+              "type": "integer",
+              "description": "Sessions."
+            },
+            "tokens": {
+              "type": "integer",
+              "description": "Tokens in all (cache included unless --no-cache)."
+            },
+            "top_model": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "description": "The model with the most tokens; null without usage.",
+              "properties": {
+                "model": {
+                  "type": "string",
+                  "description": "Its name."
+                },
+                "provider": {
+                  "type": "string",
+                  "description": "Its provider."
+                },
+                "tokens": {
+                  "type": "integer",
+                  "description": "Its tokens."
+                }
+              },
+              "required": [
+                "model",
+                "provider",
+                "tokens"
+              ]
+            }
+          },
+          "required": [
+            "cache_hit_rate",
+            "cache_read",
+            "cache_write",
+            "cost_usd",
+            "input",
+            "output",
+            "reasoning",
+            "sessions",
+            "tokens",
+            "top_model"
+          ]
+        },
+        "day": {
+          "type": "object",
+          "description": "The day given with --day (default today).",
+          "properties": {
+            "cache_hit_rate": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Cache reads as a share of input plus cache reads, in percent; null without input."
+            },
+            "cache_read": {
+              "type": "integer",
+              "description": "Tokens read from the prompt cache."
+            },
+            "cache_write": {
+              "type": "integer",
+              "description": "Tokens written to the prompt cache."
+            },
+            "cost_usd": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "API-equivalent cost, in dollars; null when there's no usage."
+            },
+            "date": {
+              "type": "string",
+              "description": "The day (YYYY-MM-DD)."
+            },
+            "input": {
+              "type": "integer",
+              "description": "Input tokens."
+            },
+            "output": {
+              "type": "integer",
+              "description": "Output tokens."
+            },
+            "reasoning": {
+              "type": "integer",
+              "description": "Reasoning tokens."
+            },
+            "sessions": {
+              "type": "integer",
+              "description": "Sessions."
+            },
+            "tokens": {
+              "type": "integer",
+              "description": "Tokens in all (cache included unless --no-cache)."
+            },
+            "top_model": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "description": "The model with the most tokens; null without usage.",
+              "properties": {
+                "model": {
+                  "type": "string",
+                  "description": "Its name."
+                },
+                "provider": {
+                  "type": "string",
+                  "description": "Its provider."
+                },
+                "tokens": {
+                  "type": "integer",
+                  "description": "Its tokens."
+                }
+              },
+              "required": [
+                "model",
+                "provider",
+                "tokens"
+              ]
+            }
+          },
+          "required": [
+            "cache_hit_rate",
+            "cache_read",
+            "cache_write",
+            "cost_usd",
+            "date",
+            "input",
+            "output",
+            "reasoning",
+            "sessions",
+            "tokens",
+            "top_model"
+          ]
+        }
+      },
+      "required": [
+        "all",
+        "day"
+      ]
+    },
+    "week_start": {
+      "type": "string",
+      "description": "The day weeks start on: `sunday`, or `monday` with --monday."
+    },
+    "year": {
+      "type": "integer",
+      "description": "The year shown with --period year (else this year)."
+    },
+    "years": {
+      "type": "array",
+      "description": "Years with usage, plus this one, oldest first.",
+      "items": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": [
+    "chart",
+    "filters",
+    "from",
+    "heatmap",
+    "include_cache",
+    "leaderboard",
+    "metrics",
+    "period",
+    "previous",
+    "to",
+    "today",
+    "totals",
+    "week_start",
+    "year",
+    "years"
+  ]
+}

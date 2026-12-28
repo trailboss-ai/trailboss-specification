@@ -1,0 +1,44 @@
+[
+  {
+    "bytes": 5218,
+    "enabled": true,
+    "errors": 0,
+    "files": 3,
+    "label": "Claude Code",
+    "read": 0,
+    "roots": [
+      "/home/user/agents/claude"
+    ],
+    "source": "claude",
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "bytes": 4030,
+    "enabled": true,
+    "errors": 0,
+    "files": 3,
+    "label": "Codex",
+    "read": 0,
+    "roots": [
+      "/home/user/agents/codex"
+    ],
+    "source": "codex",
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "bytes": 1299,
+    "enabled": true,
+    "errors": 0,
+    "files": 2,
+    "label": "pi",
+    "read": 0,
+    "roots": [
+      "/home/user/agents/pi"
+    ],
+    "source": "pi",
+    "status": "ok",
+    "warnings": []
+  }
+]
